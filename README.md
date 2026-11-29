@@ -26,17 +26,17 @@
 
 ## Features
 
-- **Unified in-game menu** — Press F12 for settings, profiles, updates, diagnostics, and feature guides without leaving the game. The redesigned menu adds adaptive tabs, a fixed navigation bar, a widescreen reading layout, themes, and readable font and tooltip presets.
-- **Full-interface scaling** — Menus, HUD, console, fonts, intros, and cinematics render cleanly from 640×480 through 4K and ultrawide, with per-element scale sliders and Integer/Smooth modes.
-- **Visual improvements** — HD textures and extended player skins, widescreen HUD and team-icon fixes, a correctly proportioned sniper scope, and Q3/Daikatana-style overbright lighting with tone curves, normalization, and optional lightstyle interpolation.
-- **Crosshair studio** — Stock and community crosshair packs with live preview, tint, size control, and optional auto-scaling.
-- **Input and frame pacing** — Raw mouse input without Windows acceleration, precise singleplayer FPS caps, and CPU-friendly frame timing.
-- **Engine performance** — Hash-map cvar, command, and alias lookups replace the stock linked-list scans, with the largest gains in script-heavy SoF Plus setups.
-- **Stability and compatibility** — Console crash fixes, large-config handling, clean Alt-Tab audio behavior, Windows XP builds, and Wine/Proton support.
-- **Multiplayer quality of life** — HTTP map downloads, a GameSpy master selector with known-host fallback, and faster server setup.
-- **In-game updater** — Stable and unstable channels, optional startup checks, and configurable merging of new recommended defaults.
-- **One-click Windows installer** — Installs SoF Buddy and can configure SoF Plus automatically, with CD/GOG detection.
-- **Feature documentation** — Guides live under `src/features/`; start with `scaled_menu/`, `internal_menus/`, and `more_crosshairs/`.
+- 🎛️ **Unified in-game menu** — Press F12 for settings, profiles, updates, diagnostics, and feature guides without leaving the game. The redesigned menu adds adaptive tabs, a fixed navigation bar, a widescreen reading layout, themes, and readable font and tooltip presets.
+- 📐 **Full-interface scaling** — Menus, HUD, console, fonts, intros, and cinematics render cleanly from 640×480 through 4K and ultrawide, with per-element scale sliders and Integer/Smooth modes.
+- 🖼️ **Visual improvements** — HD textures and extended player skins, widescreen HUD and team-icon fixes, a correctly proportioned sniper scope, and Q3/Daikatana-style overbright lighting with tone curves, normalization, and optional lightstyle interpolation.
+- 🎯 **Crosshair studio** — Stock and community crosshair packs with live preview, tint, size control, and optional auto-scaling.
+- 🖱️ **Input and frame pacing** — Raw mouse input without Windows acceleration, precise singleplayer FPS caps, and CPU-friendly frame timing.
+- ⚡ **Engine performance** — Hash-map cvar, command, and alias lookups replace the stock linked-list scans, with the largest gains in script-heavy SoF Plus setups.
+- 🛡️ **Stability and compatibility** — Console crash fixes, large-config handling, clean Alt-Tab audio behavior, Windows XP builds, and Wine/Proton support.
+- 🌐 **Multiplayer quality of life** — HTTP map downloads, a GameSpy master selector with known-host fallback, and faster server setup.
+- ⬆️ **In-game updater** — Stable and unstable channels, optional startup checks, and configurable merging of new recommended defaults.
+- 📦 **One-click Windows installer** — Installs SoF Buddy and can configure SoF Plus automatically, with CD/GOG detection.
+- 📚 **Feature documentation** — Guides live under `src/features/`; start with `scaled_menu/`, `internal_menus/`, and `more_crosshairs/`.
 
 ---
 
