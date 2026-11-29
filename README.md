@@ -2,6 +2,10 @@
 <p align="center"><strong>Soldier of Fortune, evolved.</strong></p>
 
 <p align="center">
+  <img src="docs/images/preview.jpg" alt="SoF Buddy preview — overbright lighting and HD textures in Soldier of Fortune">
+</p>
+
+<p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue.svg?style=for-the-badge" alt="MIT License"></a>
   <a href="https://github.com/d3nd3/sof_buddy/releases"><img src="https://img.shields.io/github/v/release/d3nd3/sof_buddy?include_prereleases&style=for-the-badge" alt="GitHub release"></a>
   <a href="https://discord.gg/zZjnsRKPEJ"><img src="https://img.shields.io/badge/Discord-Join-5865F2?logo=discord&logoColor=white&style=for-the-badge" alt="Discord"></a>
