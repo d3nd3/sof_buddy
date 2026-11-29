@@ -12,8 +12,9 @@
 
 > **Suggestions, criticisms, and issues are highly encouraged.** Please [open a GitHub issue](https://github.com/d3nd3/sof_buddy/issues), reply on a release, or reach out on [Discord](https://discord.gg/zZjnsRKPEJ) — feedback directly drives what gets fixed and built next.
 
-![HTTP map download - missing maps fetched on demand](docs/images/http.png)
-![SoF Buddy in-game menu (F12)](docs/images/menu.png)
+<p align="center">
+  <img src="docs/images/http.png" alt="HTTP map download - missing maps fetched on demand">
+</p>
 
 ---
 
