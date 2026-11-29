@@ -17,8 +17,6 @@
 
 ---
 
-## SoF 1 — Soldier of Fortune
-
 ### 💡 **#1 THING YOU NEED TO KNOW**
 
 **Press `F12` in-game** (or bind a key to `sofbuddy_menu sof_buddy`). That opens the SoF Buddy menu — settings, updater, profiles, and everything else. **Do this first.** If you don’t, you’re missing the main way to use SoF Buddy. Press F12 again on a SoF Buddy page to close the whole menu.
