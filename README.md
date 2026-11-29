@@ -1,6 +1,5 @@
 <h1 align="center">🚀 SoF Buddy</h1>
 <p align="center"><strong>Soldier of Fortune, evolved.</strong></p>
-<p align="center"><sub>Every contribution counts — even the smallest one keeps SoF Buddy moving forward. <a href="https://github.com/sponsors/d3nd3">Support the project</a>.</sub></p>
 
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue.svg?style=for-the-badge" alt="MIT License"></a>
@@ -10,11 +9,9 @@
   <img src="https://img.shields.io/badge/platform-Windows%20%7C%20Linux-lightgrey.svg?style=for-the-badge" alt="Platform">
 </p>
 
-> **Suggestions, criticisms, and issues are highly encouraged.** Please [open a GitHub issue](https://github.com/d3nd3/sof_buddy/issues), reply on a release, or reach out on [Discord](https://discord.gg/zZjnsRKPEJ) — feedback directly drives what gets fixed and built next.
+<p align="center"><sub>Every contribution counts — even the smallest one keeps SoF Buddy moving forward. <a href="https://github.com/sponsors/d3nd3">Support the project</a>.</sub></p>
 
-<p align="center">
-  <img src="docs/images/http.png" alt="HTTP map download - missing maps fetched on demand">
-</p>
+<p align="center"><sub>Feedback shapes what gets built next. <a href="https://github.com/d3nd3/sof_buddy/issues">Open an issue</a>, reply on a release, or <a href="https://discord.gg/zZjnsRKPEJ">join Discord</a>.</sub></p>
 
 ---
 
