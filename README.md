@@ -13,7 +13,10 @@
   <img src="https://img.shields.io/badge/platform-Windows%20%7C%20Linux-lightgrey.svg?style=for-the-badge" alt="Platform">
 </p>
 
-<p align="center"><sub>Every contribution counts — even the smallest one keeps SoF Buddy moving forward. <a href="https://github.com/sponsors/d3nd3">Support the project</a>.</sub></p>
+<p align="center">
+  <a href="https://github.com/sponsors/d3nd3"><img src="docs/images/sponsor.svg" alt="GitHub Sponsors" width="28" height="28"></a><br>
+  <sub>Every contribution counts — even the smallest one keeps SoF Buddy moving forward. <a href="https://github.com/sponsors/d3nd3">Support the project</a>.</sub>
+</p>
 
 <p align="center"><sub>Feedback shapes what gets built next. <a href="https://github.com/d3nd3/sof_buddy/issues">Open an issue</a>, reply on a release, or <a href="https://discord.gg/zZjnsRKPEJ">join Discord</a>.</sub></p>
 
