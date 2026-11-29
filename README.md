@@ -15,8 +15,6 @@
 ![HTTP map download - missing maps fetched on demand](docs/images/http.png)
 ![SoF Buddy in-game menu (F12)](docs/images/menu.png)
 
-> **A modern enhancement suite for Soldier of Fortune 1 — scaling, fixes, and quality-of-life improvements.**
-
 ---
 
 ### 💡 **#1 THING YOU NEED TO KNOW**
