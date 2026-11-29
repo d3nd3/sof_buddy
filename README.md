@@ -15,9 +15,9 @@
 
 ---
 
-### 💡 **#1 THING YOU NEED TO KNOW**
+### 💡 **Start here: press F12**
 
-**Press `F12` in-game** (or bind a key to `sofbuddy_menu sof_buddy`). That opens the SoF Buddy menu — settings, updater, profiles, and everything else. **Do this first.** If you don’t, you’re missing the main way to use SoF Buddy. Press F12 again on a SoF Buddy page to close the whole menu.
+**F12** opens the SoF Buddy menu — settings, profiles, updates, diagnostics, and more. Press it again to close. To use a different key, bind it to `sofbuddy_menu sof_buddy`.
 
 ---
 
