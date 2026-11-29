@@ -1,4 +1,5 @@
-# SoF Buddy 🚀
+<h1 align="center">🚀 SoF Buddy</h1>
+<p align="center"><strong>Soldier of Fortune, evolved.</strong></p>
 
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue.svg?style=for-the-badge" alt="MIT License"></a>
