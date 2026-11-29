@@ -1,5 +1,5 @@
 <h1 align="center">🚀 SoF Buddy</h1>
-<p align="center"><strong>Soldier of Fortune, evolved.</strong></p>
+<p align="center"><img src="docs/images/tagline.svg" alt="Soldier of Fortune, evolved." width="400" height="34"></p>
 
 <p align="center">
   <img src="docs/images/preview.jpg" alt="SoF Buddy preview — overbright lighting and HD textures in Soldier of Fortune">
