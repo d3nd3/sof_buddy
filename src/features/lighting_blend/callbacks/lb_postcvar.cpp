@@ -57,10 +57,6 @@ void lightblend_PostCvarInit()
 	// Put back a multitexture value that a previous Raven/Custom session had
 	// forced off, before the renderer is initialised for this launch.
 	lighting_restore_multitexture_at_startup();
-
-	// Re-apply the last confirmed Lightmap Multiplier now that startup config
-	// processing and the renderer reload have finished.
-	lighting_apply_saved_gl_modulate();
 }
 
 #endif // FEATURE_LIGHTING_BLEND

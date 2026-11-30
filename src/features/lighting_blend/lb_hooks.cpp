@@ -1097,39 +1097,7 @@ static void lighting_set_gl_modulate_value(float value) {
 		detour_Cvar_Set2::oCvar_Set2(
 			_sb_internal_lighting_gl_modulate->name, buffer, true);
 	}
-	// Remember the last applied value for the next launch.  gl_modulate is
-	// registered by ref_gl, which happens after config.cfg has run, so the
-	// engine's own archived value is not restored reliably.
-	if (_sb_internal_lighting_gl_modulate_saved) {
-		detour_Cvar_Set2::oCvar_Set2(
-			_sb_internal_lighting_gl_modulate_saved->name, buffer, true);
-	}
 	s_gl_modulate_sync = old_sync;
-}
-
-void lighting_apply_saved_gl_modulate(void) {
-	if (!_sb_internal_lighting_gl_modulate_saved) {
-		return;
-	}
-	const char* saved = _sb_internal_lighting_gl_modulate_saved->string;
-	if (!saved || !saved[0]) {
-		return;
-	}
-	char* end = nullptr;
-	const float value = std::strtof(saved, &end);
-	if (end == saved) {
-		return;
-	}
-	cvar_t* real = lighting_gl_modulate_cvar();
-	if (!real) {
-		return;
-	}
-	if (std::fabs(real->value - value) <= 0.0001f) {
-		return;
-	}
-	PrintOut(PRINT_LOG, "lighting_blend: restoring gl_modulate %g (was %g)\n",
-	         value, real->value);
-	lighting_set_gl_modulate_value(value);
 }
 
 static void lighting_sync_gl_modulate_mirror(void) {

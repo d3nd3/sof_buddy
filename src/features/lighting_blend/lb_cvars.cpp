@@ -9,6 +9,7 @@
 #if FEATURE_LIGHTING_BLEND
 
 #include "shared.h"
+#include "util.h"
 #include "generated_detours.h"
 
 #include <cstdio>
@@ -37,7 +38,6 @@ cvar_t * _sofbuddy_lighting_normalize_up = NULL;
 cvar_t * _sofbuddy_lighting_normalize_down = NULL;
 cvar_t * _sofbuddy_lighting_ghoul_min_light = NULL;
 cvar_t * _sb_internal_lighting_gl_modulate = NULL;
-cvar_t * _sb_internal_lighting_gl_modulate_saved = NULL;
 cvar_t * _sb_internal_lighting_gl_modulate_current = NULL;
 cvar_t * _sb_internal_lighting_gl_modulate_pending = NULL;
 
@@ -182,15 +182,19 @@ void create_lightingblend_cvars(void) {
 	// Live normalization sliders: shown only when the active mode uses them.
 	detour_Cvar_Get::oCvar_Get("_sb_internal_lighting_normalize_show_up","0",0,NULL);
 	detour_Cvar_Get::oCvar_Get("_sb_internal_lighting_normalize_show_down","0",0,NULL);
-	// Mirror for the F12 Lightmap Multiplier slider. The real gl_modulate only
-	// changes after the warning popup is confirmed.
+	// Mirror for the F12 Lightmap Multiplier slider. Seed it from the live
+	// value: if it starts at 1 while autoexec/config set gl_modulate to
+	// something else, the change callback treats that as "return to safe 1"
+	// and overwrites the player's value during startup.
+	const char* gl_modulate_initial = "1";
+	if (cvar_t* live_modulate = findCvar(const_cast<char*>("gl_modulate"))) {
+		if (live_modulate->string && live_modulate->string[0]) {
+			gl_modulate_initial = live_modulate->string;
+		}
+	}
 	_sb_internal_lighting_gl_modulate = detour_Cvar_Get::oCvar_Get(
-		"_sb_internal_lighting_gl_modulate", "1", 0, &lighting_gl_modulate_change);
-	// Last confirmed multiplier, persisted in sofbuddy.cfg and re-applied after
-	// startup. The engine does not reliably restore gl_modulate's archived
-	// value across renderer startup.
-	_sb_internal_lighting_gl_modulate_saved = detour_Cvar_Get::oCvar_Get(
-		"_sb_internal_lighting_gl_modulate_saved", "", CVAR_SOFBUDDY_ARCHIVE, NULL);
+		"_sb_internal_lighting_gl_modulate", const_cast<char*>(gl_modulate_initial),
+		0, &lighting_gl_modulate_change);
 	_sb_internal_lighting_gl_modulate_current = detour_Cvar_Get::oCvar_Get(
 		"_sb_internal_lighting_gl_modulate_current", "1", 0, NULL);
 	_sb_internal_lighting_gl_modulate_pending = detour_Cvar_Get::oCvar_Get(
