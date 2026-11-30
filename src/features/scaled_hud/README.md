@@ -52,6 +52,9 @@ Different HUD components use different scaling mechanisms:
 - **CTF Flag**: StretchPic scaling via shared `Draw_StretchPic` hook
 - **Crosshair**: PicOptions scaling via `Draw_PicOptions` hook
 
+### Inventory Switch Animation
+Weapon/item names use the same animated Y coordinate as the moving `frame_top` switch panel, preserving vanilla's fixed inset. Because `R_DrawFont` accepts integer coordinates, the fractional HUD-scale residual is carried into the font vertex hooks; otherwise Smooth scales quantize the text into alternating whole-pixel steps while the panel moves continuously.
+
 ### Render Type Tracking
 The feature sets `g_activeRenderType` to identify which HUD component is being rendered:
 - `HudCtfFlag` - CTF flag display

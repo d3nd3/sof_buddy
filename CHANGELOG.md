@@ -2,6 +2,23 @@
 
 User-facing highlights. Older detail is summarized at the bottom.
 
+## v8.64
+
+### Input
+
+- **Gameplay now includes DPI-aware sensitivity tools.** The Sensitivity panel shows cm/360 and inch/360, supports preset bands and target-distance matching, and provides three persistent save slots for mouse sensitivity settings.
+- **Raw mouse defaults are clearer.** Restoring input defaults now changes only raw mouse input, leaving sensitivity values untouched.
+
+### Menus
+
+- **Resolution changes reopen the menu safely after video restart.** The selected page is restored only after `VID_CheckChanges` finishes rebuilding the renderer.
+- **Live Lighting navigation is more consistent.** Lighting opens as a live popout during a map and as an embedded tab outside maps, with Escape and Back behavior matched to each context.
+- **The corpse limit is now visibly bounded.** `ai_maxcorpses` is limited to 253 in the Gameplay menu, with a warning that higher values can crash the engine.
+
+### HUD
+
+- **Inventory switch text follows the scaled animation.** Weapon and item names keep the moving panel's fixed inset across Integer and Smooth HUD scales.
+
 ## v8.63
 
 ### Input latency

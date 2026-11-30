@@ -35,6 +35,14 @@ match strictly greater (wrap to smallest); next-lowest = largest strictly
 smaller (wrap to largest). Numeric skips non-numeric matches; if none parse,
 falls back to lex.
 
+## Live list selection
+
+`Draw` also re-resolves the cached index from the cvar for
+`_sofbuddy_sens_preset` before drawing. That row is written from code as the
+current cm/360 band, so refreshing it keeps the Gameplay Sensitivity preset
+list acting as a live label while the page stays open. Other lists keep the
+engine's cached-selection behavior.
+
 ## Notes
 
 - `cvari`-without-`match`, bitmask rows, and null-cvar rows are untouched.

@@ -358,6 +358,18 @@
 <font type {font_title} tint gray atint gray>
 "Default 0 - Raw mouse input off."
 <hbr>
+<ctext _sofbuddy_mouse_dpi atext "_sofbuddy_mouse_dpi : " noshade tip "Mouse DPI used by the Gameplay cm/360 and inch/360 tools. Persists. Default empty."><br>
+<font type {font_title} tint gray atint gray>
+"Default empty - cm/360 readouts show '-' until set."
+<hbr>
+<ctext _sofbuddy_sens_target_cm360 atext "_sofbuddy_sens_target_cm360 : " noshade tip "Target cm/360 used by the Gameplay Apply cm/360 button. Default empty."><br>
+<font type {font_title} tint gray atint gray>
+"Default empty."
+<hbr>
+<ctext _sofbuddy_sens_target_inch360 atext "_sofbuddy_sens_target_inch360 : " noshade tip "Target inch/360 used by the Gameplay Apply inch/360 button. Default empty."><br>
+<font type {font_title} tint gray atint gray>
+"Default empty."
+<hbr>
 
 <font type {font_title} tint sb_subtle atint sb_subtle>
 "_____________________________"

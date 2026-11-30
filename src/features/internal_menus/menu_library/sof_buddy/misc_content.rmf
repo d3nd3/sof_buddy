@@ -60,6 +60,46 @@
 <hbr>
 <hbr>
 <font type {font_title} tint cyan atint cyan>
+"Sensitivity"
+<font type {font_title} tint white atint white>
+<text "Mouse DPI : "><input width 90 cvar _sofbuddy_mouse_dpi border 8 1 gray maxchars 6 align center tip "Your mouse DPI. Persists across restarts. Used by the cm/360 and inch/360 readouts."><hbr>
+<ctext _sofbuddy_sens_cm360 atext "cm/360 : " tint sb_accent atint sb_accent noshade tip "Horizontal distance to turn 360 degrees with the current DPI, m_yaw, m_sensitivity_x and FOV. Windows 6/11 pointer speed is assumed when raw mouse input is off."><br>
+<ctext _sofbuddy_sens_inch360 atext "inch/360 : " tint sb_accent atint sb_accent noshade tip "Horizontal distance to turn 360 degrees with the current DPI, m_yaw, m_sensitivity_x and FOV. Windows 6/11 pointer speed is assumed when raw mouse input is off."><hbr>
+<list "Unknown,Aping,Very Fast,Fast,Medium,Slow,Very Slow,Tortoise,Sloth,Snail,Minigod" match "0,1,2,3,4,5,6,7,8,9,10" cvar _sofbuddy_sens_preset atext "Preset : " key mouse1 "sofbuddy_sens_preset_apply" key mouse2 "sofbuddy_sens_preset_apply" noshade tip "Auto-labels the current cm/360 band (Unknown until DPI, m_yaw and m_sensitivity_x are valid). Click to apply the middle of the band: Aping 5, Very Fast 15, Fast 25, Medium 35, Slow 45, Very Slow 55, Tortoise 65, Sloth 75, Snail 85, Minigod 95 cm/360."><hbr>
+<font type {font_small} tint sb_subtle atint sb_subtle>
+"Tip: save your current setup in a slot below before trying presets."
+<hbr>
+
+<font type {font_title} tint cyan atint cyan>
+"Save slots"
+<font type {font_title} tint white atint white>
+<ctext _sofbuddy_sens_slot1_status atext "Slot 1 : " tint sb_accent atint sb_accent noshade tip "Stored m_yaw / m_pitch / m_sensitivity_x / m_sensitivity_y, plus cm/360 at the current DPI and FOV."><br>
+<ctext _sofbuddy_sens_slot2_status atext "Slot 2 : " tint sb_accent atint sb_accent noshade tip "Stored m_yaw / m_pitch / m_sensitivity_x / m_sensitivity_y, plus cm/360 at the current DPI and FOV."><br>
+<ctext _sofbuddy_sens_slot3_status atext "Slot 3 : " tint sb_accent atint sb_accent noshade tip "Stored m_yaw / m_pitch / m_sensitivity_x / m_sensitivity_y, plus cm/360 at the current DPI and FOV."><hbr>
+<list "Slot 1,Slot 2,Slot 3" match "0,1,2" cvar _sofbuddy_sens_slot_selected atext "Selected slot : " noshade tip "Choose the slot used by Save current and Load selected."><hbr>
+<text "Save current" key mouse1 "sofbuddy_sens_slot save" border 8 1 cyan regular align center width 140 tip "Overwrite the selected slot with the current m_yaw, m_pitch, m_sensitivity_x and m_sensitivity_y."><blank 8 1><text "Load selected" key mouse1 "sofbuddy_sens_slot load" border 8 1 cyan regular align center width 140 tip "Restore m_yaw, m_pitch, m_sensitivity_x and m_sensitivity_y from the selected slot."><hbr>
+<font type {font_small} tint sb_subtle atint sb_subtle>
+"Slots store m_yaw, m_pitch, m_sensitivity_x and m_sensitivity_y. DPI stays global."
+<hbr>
+
+<text "m_yaw : "><input width 100 cvar m_yaw border 8 1 gray maxchars 10 align center tip "Horizontal turn rate. Degrees per mouse count = m_yaw * m_sensitivity_x * FOV factor."><hbr>
+<text "m_pitch : "><input width 100 cvar m_pitch border 8 1 gray maxchars 10 align center tip "Vertical look rate. Degrees per mouse count = m_pitch * m_sensitivity_y * FOV factor."><hbr>
+<text "m_sensitivity_x : "><input width 70 cvar m_sensitivity_x border 8 1 gray maxchars 6 align center tip "Horizontal mouse sensitivity multiplier."><hbr>
+<text "m_sensitivity_y : "><input width 70 cvar m_sensitivity_y border 8 1 gray maxchars 6 align center tip "Vertical mouse sensitivity multiplier."><hbr>
+<font type {font_small} tint sb_subtle atint sb_subtle>
+"Match a 360 distance (uses current DPI, sensitivity and FOV):"
+<hbr>
+<text "Target cm/360 : "><input width 80 cvar _sofbuddy_sens_target_cm360 border 8 1 gray maxchars 10 align center tip "Target horizontal distance for a full 360 turn, in centimetres."><text " Apply cm/360 " key mouse1 "sofbuddy_sens_apply_cm" border 8 1 cyan regular align center tip "Set m_yaw and m_pitch so both axes match this 360 distance. Uses m_sensitivity_x/y, DPI and the current FOV."><hbr>
+<text "Target inch/360 : "><input width 80 cvar _sofbuddy_sens_target_inch360 border 8 1 gray maxchars 10 align center tip "Target horizontal distance for a full 360 turn, in inches."><text " Apply inch/360 " key mouse1 "sofbuddy_sens_apply_inch" border 8 1 cyan regular align center tip "Set m_yaw and m_pitch so both axes match this 360 distance. Uses m_sensitivity_x/y, DPI and the current FOV."><hbr>
+<font type {font_small} tint sb_subtle atint sb_subtle>
+"No Windows pointer acceleration is assumed (6/11)."
+<hbr>
+
+<font type {font_title} tint sb_subtle atint sb_subtle>
+"_____________________________"
+<hbr>
+<hbr>
+<font type {font_title} tint cyan atint cyan>
 "Singleplayer"
 <font type {font_title} tint white atint white>
 <list "Off,On" cvari _sofbuddy_forcerun_singleplayer atext "Force movespeed : " noshade tip "Run by default in singleplayer instead of walking. The walk key still slows you down. No effect in multiplayer."><hbr>
@@ -110,14 +150,17 @@
 <font type {font_title} tint cyan atint cyan>
 "Game"
 <font type {font_title} tint white atint white>
-<ctext ai_maxcorpses atext "ai_maxcorpses : " tint sb_accent atint sb_accent noshade><br>
-<slider cvar ai_maxcorpses min 1 max 20 step 1><hbr>
+<ctext ai_maxcorpses atext "ai_maxcorpses : " tint sb_accent atint sb_accent noshade tip "Maximum corpses kept on the map. Stock default is 5. Values above 255 can crash the engine; 253 is the tested safe maximum."><br>
+<slider cvar ai_maxcorpses min 1 max 253 step 1><hbr>
+<font type {font_small} tint sb_subtle atint sb_subtle>
+"1-253. 253 is the tested safe maximum; values above 255 can crash the engine."
+<hbr>
 
 <font type {font_title} tint sb_subtle atint sb_subtle>
 "_____________________________"
 <hbr>
 <hbr>
 <font type {font_title} tint white atint white>
-<text "Restore Input Defaults" key mouse1 "set _sofbuddy_rawmouse 0;refresh" border 8 1 cyan regular align center>
+<text "Restore Raw Mouse Default" key mouse1 "set _sofbuddy_rawmouse 0;refresh" border 8 1 cyan regular align center tip "Turn raw mouse input off. Sensitivity values are left unchanged.">
 <text "Close" key mouse1 "popmenu" border 8 1 cyan regular align center>
 </stm>

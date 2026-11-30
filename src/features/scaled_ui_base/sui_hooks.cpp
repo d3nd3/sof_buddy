@@ -353,7 +353,7 @@ void drawCroppedPicVertex(bool top, bool left, float & x, float & y) {
             // float dynamic_pos = (static_cast<float>(current_vid_h) - 7.0f - 33.0f - -9.0f ) - y; //33 - -9
             float dynamic_pos = (static_cast < float > (current_vid_h) - 7.0f - 24.0f) - y; //33 - -9
             y = static_cast < float > (current_vid_h) - Y_BASE * y_scale - 28.0f * hudScale; // 28
-            if (top) y -= dynamic_pos * hudScale;
+             y -= dynamic_pos * hudScale;
         }
         break;
 
@@ -365,7 +365,7 @@ void drawCroppedPicVertex(bool top, bool left, float & x, float & y) {
             // float dynamic_pos = (static_cast<float>(current_vid_h) - 7.0f - 33.0f - -9.0f ) - y;
             float dynamic_pos = (static_cast < float > (current_vid_h) - 7.0f - 24.0f) - y; //33 - -9
             y = static_cast < float > (current_vid_h) - Y_BASE * y_scale - 28.0f * hudScale;
-            if (top) y -= dynamic_pos * hudScale;
+            y -= dynamic_pos * hudScale;
         }
         break;
 

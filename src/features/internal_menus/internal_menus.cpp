@@ -7,6 +7,7 @@
 #include "util.h"
 #include "sofbuddy_cfg.h"
 #include "shared.h"
+#include "sensitivity_menu.h"
 #include "generated_detours.h"
 #include "generated_registrations.h"
 #include "detours.h"
@@ -97,6 +98,11 @@ static bool try_resolve_stored_last_page(std::string& menu_to_push) {
         return static_cast<char>(std::tolower(c));
     });
     if (candidate.rfind("sof_buddy/", 0) != 0) {
+        return false;
+    }
+    if (candidate == "sof_buddy/lighting" || candidate == "sof_buddy/lighting_menu" ||
+        candidate == "sof_buddy/lighting_curve_live" ||
+        candidate == "sof_buddy/lighting_overbright_curve_live") {
         return false;
     }
     const size_t slash = candidate.find('/');
@@ -950,7 +956,12 @@ void internal_menus_remember_menu_page(const char* menu_file) {
     }
     if (n == "sof_buddy/update_prompt" || n == "sof_buddy/update_uptodate" ||
         n == "sof_buddy/update_downgrade" || n == "sof_buddy/feature_prompt" ||
-        n == "sof_buddy/gl_modulate_warning") {
+        n == "sof_buddy/gl_modulate_warning" ||
+        // The live Lighting panel is a temporary popout. Keep the tabbed page
+        // it was opened from as the remembered page so closing/back returns there.
+        n == "sof_buddy/lighting" || n == "sof_buddy/lighting_menu" ||
+        n == "sof_buddy/lighting_curve_live" ||
+        n == "sof_buddy/lighting_overbright_curve_live") {
         return;
     }
     set_runtime_cvar_str("_sb_internal_menu_last_page", n.c_str());
@@ -1294,6 +1305,60 @@ static void Cmd_SoFBuddy_Close_Menu_f(void) {
     internal_menus_close_all_pages();
 }
 
+/*
+	Escape inside the live Lighting panel:
+	- in a map: close the panel and return to the main tabbed menu
+	- otherwise: behave like normal Escape and close the menu
+	The explicit Back to Menu button always opens the main menu.
+*/
+static void Cmd_SoFBuddy_Lighting_Escape_f(void) {
+    if (!detour_Cmd_ExecuteString::oCmd_ExecuteString) return;
+    int* cls_state = reinterpret_cast<int*>(rvaToAbsExe(reinterpret_cast<void*>(0x001C1F00)));
+    const bool in_game = cls_state && *cls_state == ca_active;
+    detour_Cmd_ExecuteString::oCmd_ExecuteString("sofbuddy_close_menu");
+    if (in_game) {
+        detour_Cmd_ExecuteString::oCmd_ExecuteString("sofbuddy_menu sof_buddy/main");
+    }
+}
+
+/*
+	The Lighting tab has two presentations:
+	- in a map: the live popout over the world
+	- everywhere else: the embedded tabbed page
+*/
+static void Cmd_SoFBuddy_Lighting_Tab_f(void) {
+    if (!detour_Cmd_ExecuteString::oCmd_ExecuteString) return;
+    int* cls_state = reinterpret_cast<int*>(rvaToAbsExe(reinterpret_cast<void*>(0x001C1F00)));
+    const bool in_game = cls_state && *cls_state == ca_active;
+    if (in_game) {
+        detour_Cmd_ExecuteString::oCmd_ExecuteString("sofbuddy_close_menu");
+        detour_Cmd_ExecuteString::oCmd_ExecuteString("sofbuddy_menu sof_buddy/lighting");
+    } else {
+        detour_Cmd_ExecuteString::oCmd_ExecuteString("sofbuddy_menu sof_buddy/lighting_menu");
+    }
+}
+
+// vid_restart only sets vid_ref->modified; VID_CheckChanges reloads ref_gl
+// later in CL_Frame. Reopening the page immediately would parse it against the
+// old viddef and then have the renderer destroyed underneath it. Keep the page
+// request until the VID_CheckChanges post hook runs.
+static std::string s_reopen_after_vid;
+
+void internal_menus_request_reopen_after_vid(const char* page) {
+    s_reopen_after_vid = page ? page : "";
+}
+
+void internal_menus_reopen_after_vid_if_pending(void) {
+    if (s_reopen_after_vid.empty()) return;
+    const std::string page = s_reopen_after_vid;
+    s_reopen_after_vid.clear();
+    if (!detour_Cmd_ExecuteString::oCmd_ExecuteString) return;
+
+    char cmd[160];
+    std::snprintf(cmd, sizeof(cmd), "sofbuddy_menu %s", page.c_str());
+    detour_Cmd_ExecuteString::oCmd_ExecuteString(cmd);
+}
+
 // Copy the staged Graphics resolution into gl_mode, then restart video and
 // reopen the page. Keeping the staged value separate means browsing the list
 // never changes the resolution (or the archived gl_mode) until Apply.
@@ -1315,8 +1380,9 @@ static void Cmd_SoFBuddy_Apply_Vid_Mode_f(void) {
     }
 
     detour_Cvar_Set2::oCvar_Set2(const_cast<char*>("gl_mode"), pending->string, true);
-    detour_Cmd_ExecuteString::oCmd_ExecuteString(
-        "vid_restart;sofbuddy_menu sof_buddy/texture");
+    internal_menus_close_all_pages();
+    internal_menus_request_reopen_after_vid("sof_buddy/texture");
+    detour_Cmd_ExecuteString::oCmd_ExecuteString("vid_restart");
 }
 
 static bool register_sofbuddy_menu_command(void) {
@@ -1325,6 +1391,8 @@ static bool register_sofbuddy_menu_command(void) {
 
     detour_Cmd_AddCommand::oCmd_AddCommand(const_cast<char*>("sofbuddy_menu"), Cmd_SoFBuddy_Menu_f);
     detour_Cmd_AddCommand::oCmd_AddCommand(const_cast<char*>("sofbuddy_close_menu"), Cmd_SoFBuddy_Close_Menu_f);
+    detour_Cmd_AddCommand::oCmd_AddCommand(const_cast<char*>("sofbuddy_lighting_escape"), Cmd_SoFBuddy_Lighting_Escape_f);
+    detour_Cmd_AddCommand::oCmd_AddCommand(const_cast<char*>("sofbuddy_lighting_tab"), Cmd_SoFBuddy_Lighting_Tab_f);
     detour_Cmd_AddCommand::oCmd_AddCommand(const_cast<char*>("sofbuddy_apply_vid_mode"),
                                            Cmd_SoFBuddy_Apply_Vid_Mode_f);
     sofbuddy_menu_command_registered = true;
@@ -1365,6 +1433,7 @@ void internal_menus_PostCvarInit(void) {
     }
 
     register_sofbuddy_menu_command();
+    sensitivity_menu_init();
     internal_menus_feature_prompt_init_command();
     detour_Cmd_AddCommand::oCmd_AddCommand(const_cast<char*>("sofbuddy_f12_menu"), Cmd_SoFBuddy_F12_Menu_f);
     internal_menus_install_sound_quiet_filter();
@@ -1550,6 +1619,7 @@ void internal_menus_note_loading_shown(void) { g_loading_menu_shown = true; }
 
 void internal_menus_scr_updatescreen_post(bool force) {
     (void)force;
+    sensitivity_menu_tick();
     internal_menus_feature_prompt_tick();
     if (!g_loading_menu_shown) return;
     auto* state = (int*)rvaToAbsExe((void*)0x1C1F00);

@@ -290,6 +290,7 @@ void hkR_DrawFont(int screenX, int screenY, char * text, int colorPalette, char 
 				enumCroppedDrawMode before = hudCroppedEnum;
 				hudCroppedEnum = ITEM_INVEN_SWITCH;
 				set_x = screenX;
+				//const int lineH = detour_R_StrHeight::oR_StrHeight(font);
 				set_y = screenY;
 				drawCroppedPicVertex(true,false,set_x,set_y);
 				hudCroppedEnum = before;
@@ -314,6 +315,8 @@ void hkR_DrawFont(int screenX, int screenY, char * text, int colorPalette, char 
 				enumCroppedDrawMode before = hudCroppedEnum;
 				hudCroppedEnum = GUN_AMMO_SWITCH;
 				set_x = screenX;
+
+				//const int lineH = detour_R_StrHeight::oR_StrHeight(font);
 				set_y = screenY;
 				drawCroppedPicVertex(true,false,set_x,set_y);
 				hudCroppedEnum = before;

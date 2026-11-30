@@ -47,8 +47,10 @@ void scaled_ui_refresh_vid_dimensions_from_engine(void) {
 void vid_checkchanges_post(void) {
     scaled_ui_refresh_vid_dimensions_from_engine();
 #if FEATURE_INTERNAL_MENUS
-    if (RuntimeFeatures::Enabled(RuntimeFeatures::Feature::RUNTIME_FEATURE_INTERNAL_MENUS))
+    if (RuntimeFeatures::Enabled(RuntimeFeatures::Feature::RUNTIME_FEATURE_INTERNAL_MENUS)) {
         internal_menus_OnVidChanged();
+        internal_menus_reopen_after_vid_if_pending();
+    }
 #endif
 #if FEATURE_SCALED_MENU
     if (RuntimeFeatures::Enabled(RuntimeFeatures::Feature::RUNTIME_FEATURE_SCALED_MENU))

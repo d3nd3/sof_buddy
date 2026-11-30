@@ -31,6 +31,8 @@ bool internal_menus_engine_shows_loading_plaque(void);
 void internal_menus_note_loading_shown(void);
 void internal_menus_push_menu_hooked(const char* menu, const char* parent, bool lock_input);
 void internal_menus_close_all_pages(void);
+void internal_menus_request_reopen_after_vid(const char* page);
+void internal_menus_reopen_after_vid_if_pending(void);
 void internal_menus_note_menu_page(const char* menu_file, void* page);
 void internal_menus_scr_updatescreen_post(bool force);
 void internal_menus_call_SCR_UpdateScreen(bool force);

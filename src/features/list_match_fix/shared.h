@@ -44,6 +44,7 @@ bool cvar_starts_numeric(const char* s, double* out_val);
 double match_numeric_value(const char* s, bool* ok);
 int find_next_highest(void* self, const char* cur);
 int find_next_lowest(void* self, const char* cur);
+int resolve_match_index(void* self);
 
 } // namespace list_match_fix
 

@@ -16,6 +16,18 @@ void list_match_fix_draw(void* self,
                          detour_List_Draw::tList_Draw original) {
     if (!self || !original) return;
     using namespace list_match_fix;
+
+    // The Gameplay sensitivity preset row is updated from code every frame,
+    // so re-resolve its index from the cvar before drawing. Without this the
+    // list would keep showing the band it had when the page was opened.
+    void* bound_cvar = read_ptr(self, kCvarOff);
+    if (bound_cvar && !read_int(self, kBitmaskOff) && match_count(self) > 0) {
+        const char* cvar_name = *(const char**)((char*)bound_cvar + kCvarNameOff);
+        if (cvar_name && std::strcmp(cvar_name, "_sofbuddy_sens_preset") == 0) {
+            write_int(self, kIndexOff, resolve_match_index(self));
+        }
+    }
+
     if (read_int(self, kIndexOff) != kUnmatchedIndex) {
         original(self);
         return;

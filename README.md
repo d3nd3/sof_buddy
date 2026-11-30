@@ -34,7 +34,7 @@
 - 📐 **Full-interface scaling** — Menus, HUD, console, fonts, intros, and cinematics render cleanly from 640×480 through 4K and ultrawide, with per-element scale sliders and Integer/Smooth modes.
 - 🖼️ **Visual improvements** — HD textures and extended player skins, widescreen HUD and team-icon fixes, a correctly proportioned sniper scope, and Q3/Daikatana-style overbright lighting with tone curves, normalization, and optional lightstyle interpolation.
 - 🎯 **Crosshair studio** — Stock and community crosshair packs with live preview, tint, size control, and optional auto-scaling.
-- 🖱️ **Input and frame pacing** — Raw mouse input without Windows acceleration, precise singleplayer FPS caps, and CPU-friendly frame timing.
+- 🖱️ **Input and frame pacing** — Raw mouse input without Windows acceleration, editable mouse sensitivity fields with DPI-aware cm/360 and inch/360 matching, named presets and three save slots, precise singleplayer FPS caps, and CPU-friendly frame timing.
 - ⚡ **Engine performance** — Hash-map cvar, command, and alias lookups replace the stock linked-list scans, with the largest gains in script-heavy SoF Plus setups.
 - 🛡️ **Stability and compatibility** — Console crash fixes, large-config handling, clean Alt-Tab audio behavior, Windows XP builds, and Wine/Proton support.
 - 🌐 **Multiplayer quality of life** — HTTP map downloads, a GameSpy master selector with known-host fallback, and faster server setup.
@@ -459,6 +459,30 @@ Internal bookkeeping cvars (layout math, migration guards, runtime status read-o
 <tr>
 <td style="text-align:left;vertical-align:top;padding:6px 8px;border-bottom:1px solid #30363d;word-break:break-word;overflow-wrap:anywhere;width:34%"><code>_sofbuddy_rawmouse</code></td>
 <td style="text-align:left;vertical-align:top;padding:6px 8px;border-bottom:1px solid #30363d;width:66%"><strong>Default</strong> <code>0</code>. Raw mouse input via the Raw Input API, bypassing Windows pointer acceleration. <code>1</code> on, <code>0</code> off. F12 → Gameplay.</td>
+</tr>
+<tr>
+<td style="text-align:left;vertical-align:top;padding:6px 8px;border-bottom:1px solid #30363d;word-break:break-word;overflow-wrap:anywhere;width:34%"><code>_sofbuddy_mouse_dpi</code></td>
+<td style="text-align:left;vertical-align:top;padding:6px 8px;border-bottom:1px solid #30363d;width:66%"><strong>Default</strong> empty. Mouse DPI used by the Gameplay sensitivity tools. Persists across restarts. The cm/360 and inch/360 readouts show <code>-</code> until it is set. F12 → Gameplay → Sensitivity.</td>
+</tr>
+<tr>
+<td style="text-align:left;vertical-align:top;padding:6px 8px;border-bottom:1px solid #30363d;word-break:break-word;overflow-wrap:anywhere;width:34%"><code>_sofbuddy_sens_target_cm360</code></td>
+<td style="text-align:left;vertical-align:top;padding:6px 8px;border-bottom:1px solid #30363d;width:66%"><strong>Default</strong> empty. Target distance for a full 360 turn in centimetres, used by <strong>Apply cm/360</strong>. Sets <code>m_yaw</code> and <code>m_pitch</code> from the current DPI, <code>m_sensitivity_x/y</code> and FOV. F12 → Gameplay → Sensitivity.</td>
+</tr>
+<tr>
+<td style="text-align:left;vertical-align:top;padding:6px 8px;border-bottom:1px solid #30363d;word-break:break-word;overflow-wrap:anywhere;width:34%"><code>_sofbuddy_sens_target_inch360</code></td>
+<td style="text-align:left;vertical-align:top;padding:6px 8px;border-bottom:1px solid #30363d;width:66%"><strong>Default</strong> empty. Target distance for a full 360 turn in inches, used by <strong>Apply inch/360</strong>. Sets <code>m_yaw</code> and <code>m_pitch</code> from the current DPI, <code>m_sensitivity_x/y</code> and FOV. F12 → Gameplay → Sensitivity.</td>
+</tr>
+<tr>
+<td style="text-align:left;vertical-align:top;padding:6px 8px;border-bottom:1px solid #30363d;word-break:break-word;overflow-wrap:anywhere;width:34%"><code>_sofbuddy_sens_preset</code></td>
+<td style="text-align:left;vertical-align:top;padding:6px 8px;border-bottom:1px solid #30363d;width:66%"><strong>Default</strong> <code>0</code>. Auto-managed preset index shown by the Gameplay <strong>Preset</strong> list: <code>0</code> Unknown, then Aping (≤10 cm), Very Fast (≤20), Fast (≤30), Medium (≤40), Slow (≤50), Very Slow (≤60), Tortoise (≤70), Sloth (≤80), Snail (≤90), Minigod (&gt;90). Clicking the list applies the band midpoint (5, 15, … 85, 95 cm) and updates the target fields. Not intended for manual editing.</td>
+</tr>
+<tr>
+<td style="text-align:left;vertical-align:top;padding:6px 8px;border-bottom:1px solid #30363d;word-break:break-word;overflow-wrap:anywhere;width:34%"><code>_sofbuddy_sens_slot1</code> … <code>_sofbuddy_sens_slot3</code></td>
+<td style="text-align:left;vertical-align:top;padding:6px 8px;border-bottom:1px solid #30363d;width:66%"><strong>Default</strong> empty. Sensitivity save slots stored as <code>m_yaw,m_pitch,m_sensitivity_x,m_sensitivity_y</code>. <strong>Save current</strong> overwrites the selected slot; <strong>Load selected</strong> restores it. Slots persist across restarts. F12 → Gameplay → Sensitivity → Save slots.</td>
+</tr>
+<tr>
+<td style="text-align:left;vertical-align:top;padding:6px 8px;border-bottom:1px solid #30363d;word-break:break-word;overflow-wrap:anywhere;width:34%"><code>_sofbuddy_sens_slot_selected</code></td>
+<td style="text-align:left;vertical-align:top;padding:6px 8px;border-bottom:1px solid #30363d;width:66%"><strong>Default</strong> <code>0</code>. Selected slot index (0-2) used by the Gameplay <strong>Save current</strong> and <strong>Load selected</strong> buttons. Clicking a preset does not change it.</td>
 </tr>
 <tr>
 <td style="text-align:left;vertical-align:top;padding:6px 8px;border-bottom:1px solid #30363d;word-break:break-word;overflow-wrap:anywhere;width:34%"><code>_sofbuddy_forcerun_singleplayer</code></td>

@@ -35,4 +35,12 @@ int list_match_fix_getmatchedvalue(
     return kUnmatchedIndex;
 }
 
+namespace list_match_fix {
+int resolve_match_index(void* self) {
+    if (!detour_List_GetMatchedValue::oList_GetMatchedValue) return 0;
+    return list_match_fix_getmatchedvalue(
+        self, detour_List_GetMatchedValue::oList_GetMatchedValue);
+}
+} // namespace list_match_fix
+
 #endif // FEATURE_LIST_MATCH_FIX
