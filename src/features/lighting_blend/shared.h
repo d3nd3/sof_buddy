@@ -60,6 +60,7 @@ extern cvar_t * _sb_internal_lighting_style0_status;
 extern float** lighting_lightstyles_ptr;
 extern unsigned char (__cdecl *lighting_set_cache_state)(int surf);
 extern cvar_t * _sb_internal_lighting_gl_modulate;
+extern cvar_t * _sb_internal_lighting_gl_modulate_saved;
 extern cvar_t * _sb_internal_lighting_gl_modulate_current;
 extern cvar_t * _sb_internal_lighting_gl_modulate_pending;
 
@@ -102,6 +103,7 @@ void lighting_normalize_change(cvar_t * cvar);
 void lighting_normalize_amount_change(cvar_t * cvar);
 void lighting_ghoul_min_light_change(cvar_t * cvar);
 void lighting_gl_modulate_change(cvar_t * cvar);
+void lighting_apply_saved_gl_modulate(void);
 void lighting_gl_modulate_note_menu(const char * menu_file);
 void lighting_gl_modulate_menu_closed(void);
 void lighting_cutoff_change(cvar_t * cvar);

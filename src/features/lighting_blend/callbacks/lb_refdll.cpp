@@ -90,6 +90,8 @@ void lightblend_RefDllLoaded(char const* name)
 	// apply it to the renderer that R_Init just created. This only restarts
 	// when the effective value actually differs.
 	lighting_sync_multitexture(true);
+	// Restore the confirmed Lightmap Multiplier after a renderer (re)load.
+	lighting_apply_saved_gl_modulate();
 	if (!lighting_patch_lut_reads()) {
 		PrintOut(PRINT_BAD, "lighting_blend: per-channel lightmap curve unavailable for this ref_gl build (preserve modes can still work via the R_BuildLightMap hook)\n");
 	}

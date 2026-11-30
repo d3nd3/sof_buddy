@@ -37,6 +37,7 @@ cvar_t * _sofbuddy_lighting_normalize_up = NULL;
 cvar_t * _sofbuddy_lighting_normalize_down = NULL;
 cvar_t * _sofbuddy_lighting_ghoul_min_light = NULL;
 cvar_t * _sb_internal_lighting_gl_modulate = NULL;
+cvar_t * _sb_internal_lighting_gl_modulate_saved = NULL;
 cvar_t * _sb_internal_lighting_gl_modulate_current = NULL;
 cvar_t * _sb_internal_lighting_gl_modulate_pending = NULL;
 
@@ -185,6 +186,11 @@ void create_lightingblend_cvars(void) {
 	// changes after the warning popup is confirmed.
 	_sb_internal_lighting_gl_modulate = detour_Cvar_Get::oCvar_Get(
 		"_sb_internal_lighting_gl_modulate", "1", 0, &lighting_gl_modulate_change);
+	// Last confirmed multiplier, persisted in sofbuddy.cfg and re-applied after
+	// startup. The engine does not reliably restore gl_modulate's archived
+	// value across renderer startup.
+	_sb_internal_lighting_gl_modulate_saved = detour_Cvar_Get::oCvar_Get(
+		"_sb_internal_lighting_gl_modulate_saved", "", CVAR_SOFBUDDY_ARCHIVE, NULL);
 	_sb_internal_lighting_gl_modulate_current = detour_Cvar_Get::oCvar_Get(
 		"_sb_internal_lighting_gl_modulate_current", "1", 0, NULL);
 	_sb_internal_lighting_gl_modulate_pending = detour_Cvar_Get::oCvar_Get(
