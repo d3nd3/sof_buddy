@@ -22,6 +22,12 @@
 
 ---
 
+### 📊 **Community match history & statistics**
+
+Interested in seeing who is still playing? Check out **[SoF1 Stats](https://sof1stats.servequake.com/)** — community match history and statistics for Soldier of Fortune.
+
+---
+
 ### 💡 **Start here: press F12**
 
 **F12** opens the SoF Buddy menu — settings, profiles, updates, diagnostics, and more. Press it again to close. To use a different key, bind it to `sofbuddy_menu sof_buddy`.
