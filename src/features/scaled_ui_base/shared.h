@@ -179,6 +179,17 @@ enum class uiRenderType {
 
 extern uiRenderType g_activeRenderType;
 
+// Anchor axis selected by the layout-string tokens (xl/xr/xv, yt/yb/yv).
+// Start = left/top edge, Center = screen center, End = right/bottom edge.
+enum class LayoutAnchorMode : unsigned char {
+    Start = 0,
+    Center,
+    End
+};
+
+extern LayoutAnchorMode g_layoutAnchorX;
+extern LayoutAnchorMode g_layoutAnchorY;
+
 // Nesting depth for SCR_DrawCinematicString only; Draw_CharExtra scales via this, not g_activeRenderType.
 extern int g_cinematicDrawDepth;
 extern int g_cineTextLineCount;   // lines in typematic buffer (split on \n)
@@ -248,6 +259,7 @@ void consolesize_change(cvar_t * cvar);
 void hkDraw_String_Color(int x, int y, char const * text, int length, int colorPalette);
 #if FEATURE_SCALED_HUD
 void hkSCR_ExecuteLayoutString(char * text, detour_SCR_ExecuteLayoutString::tSCR_ExecuteLayoutString original);
+char* scaled_hud_com_parse_post(char* result, char** data_p);
 #endif
 
 // Low-level vertex hooks (E8 patches in ref.dll draw routines)

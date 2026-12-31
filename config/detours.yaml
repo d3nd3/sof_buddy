@@ -453,6 +453,16 @@ functions:
       - type: char*
         name: text
 
+  - name: COM_Parse
+    module: SofExe
+    identifier: "0x00055470"
+    return_type: char*
+    calling_convention: __cdecl
+    detour_len: 0
+    params:
+      - type: char**
+        name: data_p
+
   - name: SCR_CenterPrint
     module: SofExe
     identifier: "0x00012DB0"

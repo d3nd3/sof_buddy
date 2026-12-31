@@ -2,6 +2,12 @@
 
 User-facing highlights. Older detail is summarized at the bottom.
 
+## v8.65
+
+### HUD
+
+- **Mod HUD layouts now scale from their declared anchors.** Layout strings sent by mods or the server (`svc_layout` / `SP_FLAG_LAYOUT`) now scale `xl`/`xr` from the left/right screen edges, `yt`/`yb` from the top/bottom edges, and `xv`/`yv` from the screen center. Edge-anchored text and images stay on screen at larger HUD scales, while centered scoreboard layouts keep their existing behavior.
+
 ## v8.64
 
 ### Input

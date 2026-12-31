@@ -72,9 +72,33 @@ static inline void scaleVertexFromScreenCenter(float& x, float& y, float scale) 
 }
 
 #if FEATURE_SCALED_HUD
+static inline void scaleLayoutAnchoredVertex(float& x, float& y, float scale) {
+    SOFBUDDY_ASSERT(orig_glVertex2f != nullptr);
+    SOFBUDDY_ASSERT(scale > 0.0f);
+    SOFBUDDY_ASSERT(current_vid_w > 0);
+    SOFBUDDY_ASSERT(current_vid_h > 0);
+
+    float pivotX = 0.0f;
+    switch (g_layoutAnchorX) {
+        case LayoutAnchorMode::Start:  pivotX = 0.0f; break;
+        case LayoutAnchorMode::Center: pivotX = current_vid_w * 0.5f; break;
+        case LayoutAnchorMode::End:    pivotX = static_cast<float>(current_vid_w); break;
+    }
+
+    float pivotY = 0.0f;
+    switch (g_layoutAnchorY) {
+        case LayoutAnchorMode::Start:  pivotY = 0.0f; break;
+        case LayoutAnchorMode::Center: pivotY = current_vid_h * 0.5f; break;
+        case LayoutAnchorMode::End:    pivotY = static_cast<float>(current_vid_h); break;
+    }
+
+    orig_glVertex2f(pivotX + (x - pivotX) * scale,
+                    pivotY + (y - pivotY) * scale);
+}
+
 static inline bool tryScoreboardVertex(float& x, float& y) {
     if (g_activeRenderType == uiRenderType::Scoreboard) {
-        scaleVertexFromScreenCenter(x, y, hudScale);
+        scaleLayoutAnchoredVertex(x, y, hudScale);
         return true;
     }
     return false;
@@ -137,7 +161,7 @@ static void handleStretchPicVertex(float x, float y) {
 #if FEATURE_SCALED_HUD
     if (RuntimeFeatures::Enabled(RuntimeFeatures::Feature::RUNTIME_FEATURE_SCALED_HUD) &&
         g_activeRenderType == uiRenderType::Scoreboard) {
-        scaleVertexFromScreenCenter(x, y, hudScale);
+        scaleLayoutAnchoredVertex(x, y, hudScale);
         return;
     }
 #endif

@@ -43,6 +43,12 @@
     "function": "SCR_ExecuteLayoutString",
     "callback": "hkSCR_ExecuteLayoutString",
     "override": true
+  },
+  {
+    "function": "COM_Parse",
+    "callback": "scaled_hud_com_parse_post",
+    "phase": "Post",
+    "priority": 100
   }
 ]
 

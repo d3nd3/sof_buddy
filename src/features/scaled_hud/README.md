@@ -48,9 +48,18 @@ None (screen dimensions are updated by scaled_ui_base's VID_CheckChanges Post ho
 ### HUD Component Scaling
 Different HUD components use different scaling mechanisms:
 - **Health/Armor/Ammo/Inventory**: Cropped pic vertex manipulation via custom ref.dll detours
-- **Scoreboard**: Layout string scaling via `SCR_ExecuteLayoutString` hook
+- **Scoreboard / HUD layout strings**: Layout string scaling via `SCR_ExecuteLayoutString` hook
 - **CTF Flag**: StretchPic scaling via shared `Draw_StretchPic` hook
 - **Crosshair**: PicOptions scaling via `Draw_PicOptions` hook
+
+### Layout String Anchors
+`SCR_ExecuteLayoutString` layout views scale from the anchor chosen by their tokens:
+
+- `xl` / `yt` scale from the left / top screen edge.
+- `xr` / `yb` scale from the right / bottom screen edge.
+- `xv` / `yv` and the centered `*_sb` tokens scale from the screen center.
+
+The `COM_Parse` post hook tracks the active anchors while the engine parser runs, and the vertex hooks apply the matching pivot for each drawn primitive.
 
 ### Inventory Switch Animation
 Weapon/item names use the same animated Y coordinate as the moving `frame_top` switch panel, preserving vanilla's fixed inset. Because `R_DrawFont` accepts integer coordinates, the fractional HUD-scale residual is carried into the font vertex hooks; otherwise Smooth scales quantize the text into alternating whole-pixel steps while the panel moves continuously.
