@@ -2,6 +2,12 @@
 
 User-facing highlights. Older detail is summarized at the bottom.
 
+## v8.66
+
+### HUD
+
+- **Mod HUD layouts now scale cleanly with HUD scaling enabled.** Layout items are grouped with nearby text and images, measured using their real text/image bounds, and scaled around the group's center so `picn` and `string` stay aligned and the layout no longer drifts or shifts off-screen at larger HUD scales. Centered layouts and scoreboard views keep working with the same generic scaling path.
+
 ## v8.65
 
 ### HUD

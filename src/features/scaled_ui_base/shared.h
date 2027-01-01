@@ -190,6 +190,14 @@ enum class LayoutAnchorMode : unsigned char {
 extern LayoutAnchorMode g_layoutAnchorX;
 extern LayoutAnchorMode g_layoutAnchorY;
 
+// Per-item layout transform. Active while executing a svc_layout item whose
+// anchor scaling was fitted to stay on-screen; vertices map through
+// (x * scale + offsetX, y * scale + offsetY).
+extern bool g_layoutItemTransformActive;
+extern float g_layoutItemScale;
+extern float g_layoutItemOffsetX;
+extern float g_layoutItemOffsetY;
+
 // Nesting depth for SCR_DrawCinematicString only; Draw_CharExtra scales via this, not g_activeRenderType.
 extern int g_cinematicDrawDepth;
 extern int g_cineTextLineCount;   // lines in typematic buffer (split on \n)

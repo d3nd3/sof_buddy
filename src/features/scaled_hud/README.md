@@ -52,14 +52,15 @@ Different HUD components use different scaling mechanisms:
 - **CTF Flag**: StretchPic scaling via shared `Draw_StretchPic` hook
 - **Crosshair**: PicOptions scaling via `Draw_PicOptions` hook
 
-### Layout String Anchors
-`SCR_ExecuteLayoutString` layout views scale from the anchor chosen by their tokens:
+### Layout String Scaling
+`SCR_ExecuteLayoutString` measures layout items using their real text/image bounds (including `picn` image dimensions) and groups nearby items so adjacent tiles, backgrounds, and overlaid text share one transform.
 
-- `xl` / `yt` scale from the left / top screen edge.
-- `xr` / `yb` scale from the right / bottom screen edge.
-- `xv` / `yv` and the centered `*_sb` tokens scale from the screen center.
-
-The `COM_Parse` post hook tracks the active anchors while the engine parser runs, and the vertex hooks apply the matching pivot for each drawn primitive.
+- Layouts are pre-scanned before drawing:
+  - Nearby items are clustered together so `picn`/`string` alignment stays intact.
+  - Each cluster scales around its own center, keeping its position stable instead of drifting away from a screen edge.
+  - If a scaled cluster would leave the screen, its offset is adjusted by only the minimum amount needed to keep it visible.
+- The `COM_Parse` post hook tracks layout coordinates, `altstring` x-advance, anchors, and item order; the vertex hooks apply the per-item transform while the engine parser runs.
+- This is generic for all `svc_layout` content, including centered menus and scoreboards, without hard-coded scoreboard coordinate detection.
 
 ### Inventory Switch Animation
 Weapon/item names use the same animated Y coordinate as the moving `frame_top` switch panel, preserving vanilla's fixed inset. Because `R_DrawFont` accepts integer coordinates, the fractional HUD-scale residual is carried into the font vertex hooks; otherwise Smooth scales quantize the text into alternating whole-pixel steps while the panel moves continuously.

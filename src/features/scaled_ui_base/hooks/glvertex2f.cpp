@@ -78,6 +78,13 @@ static inline void scaleLayoutAnchoredVertex(float& x, float& y, float scale) {
     SOFBUDDY_ASSERT(current_vid_w > 0);
     SOFBUDDY_ASSERT(current_vid_h > 0);
 
+    if (g_layoutItemTransformActive) {
+        const float itemScale = (g_layoutItemScale > 0.0f) ? g_layoutItemScale : scale;
+        orig_glVertex2f(x * itemScale + g_layoutItemOffsetX,
+                        y * itemScale + g_layoutItemOffsetY);
+        return;
+    }
+
     float pivotX = 0.0f;
     switch (g_layoutAnchorX) {
         case LayoutAnchorMode::Start:  pivotX = 0.0f; break;
