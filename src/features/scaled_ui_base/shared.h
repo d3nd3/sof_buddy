@@ -310,6 +310,7 @@ extern int* cls_state;
 extern cvar_t * _sofbuddy_font_scale;
 extern cvar_t * _sofbuddy_console_size;
 extern cvar_t * _sofbuddy_hud_scale;
+extern cvar_t * _sofbuddy_mods_ui_scale_mode;
 extern cvar_t * _sofbuddy_crossh_scale;
 extern cvar_t * _sofbuddy_crossh_scale_auto;
 void create_scaled_ui_cvars(void);
@@ -351,6 +352,7 @@ void hkcCtfFlag_Draw(void * self, detour_cCtfFlag_Draw::tcCtfFlag_Draw original)
 #endif
 #if FEATURE_SCALED_HUD
 void hudscale_change(cvar_t * cvar);
+bool hud_layout_mode_is_grouped(void);
 void crosshairscale_change(cvar_t * cvar);
 #endif
 realFontEnum_t getRealFontEnum(const char* realFont);

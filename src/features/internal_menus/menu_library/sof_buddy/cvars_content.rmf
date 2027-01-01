@@ -102,6 +102,12 @@
 <hbr>
 <hbr>
 <font type {font_title} tint white atint white>
+<ctext _sofbuddy_mods_ui_scale_mode atext "_sofbuddy_mods_ui_scale_mode : " noshade tip "Mod HUD layout scale mode: 0 Inplace (center anchored per item), 1 Grouped (cluster nearby items). Default 0."><br>
+<font type {font_title} tint gray atint gray>
+"Default 0 - Inplace; 1 = Grouped."
+<hbr>
+<hbr>
+<font type {font_title} tint white atint white>
 <ctext _sofbuddy_menu_scale atext "_sofbuddy_menu_scale : " noshade tip "Actual-pixel menu scale (blanks, borders, images, text). Values above the resolution max use the max scale (vid_h / 480). 1 = vanilla SoF. 0.25 to 8. Scaled Menu feature."><br>
 <font type {font_title} tint gray atint gray>
 "Default 1 - Manual menu scale."

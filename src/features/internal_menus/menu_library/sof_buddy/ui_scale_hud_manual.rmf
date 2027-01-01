@@ -1,4 +1,5 @@
 <stm>
+<list "Inplace,Grouped" match "0,1" cvari _sofbuddy_mods_ui_scale_mode atext "Mods UI Scale Mode : " noshade tip "Mod HUD layout scaling. Inplace scales each layout item around its own center and trusts server-provided positions. Grouped clusters nearby items and scales them together to preserve tight spacing and intentional overlaps. Vanilla center-anchored/engine-placed HUD and scoreboard layouts keep the basic center multiplier path."><br>
 <cinclude _sofbuddy_scale_mode sof_buddy/ui_scale_hud_smooth>
 <cninclude _sofbuddy_scale_mode sof_buddy/ui_scale_hud_integer>
 </stm>

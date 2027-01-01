@@ -26,6 +26,7 @@ constexpr FeatureRule kRules[] = {
     {"_sofbuddy_console_size", "scaled_con", nullptr, nullptr, "Scaled Console"},
     {"_sofbuddy_font_pack", "scaled_con", "scaled_hud", "scaled_menu", "Scaled UI"},
     {"_sofbuddy_hud_scale", "scaled_hud", nullptr, nullptr, "Scaled HUD"},
+    {"_sofbuddy_mods_ui_scale_mode", "scaled_hud", nullptr, nullptr, "Scaled HUD"},
     {"_sofbuddy_hud_scale_auto", "scaled_hud", nullptr, nullptr, "Scaled HUD"},
     {"_sofbuddy_crossh_scale", "scaled_hud", nullptr, nullptr, "Scaled HUD"},
     {"_sofbuddy_crossh_scale_auto", "scaled_hud", nullptr, nullptr, "Scaled HUD"},

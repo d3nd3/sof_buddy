@@ -55,6 +55,7 @@ Defined in `sui_cvars.cpp` (only compiled when scaled_con or scaled_hud are enab
 - `_sofbuddy_font_scale` - Font scaling factor
 - `_sofbuddy_console_size` - Console size as fraction of screen
 - `_sofbuddy_hud_scale` - HUD element scaling factor
+- `_sofbuddy_mods_ui_scale_mode` - Mod HUD layout scaling mode: `0` Inplace (default), `1` Grouped
 - `_sofbuddy_crossh_scale` - Crosshair scaling factor
 
 ## Architecture

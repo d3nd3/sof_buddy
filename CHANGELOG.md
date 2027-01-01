@@ -2,6 +2,12 @@
 
 User-facing highlights. Older detail is summarized at the bottom.
 
+## v8.68
+
+### HUD
+
+- **Added a Mods UI Scale Mode option to F12 → UI Scale.** Choose `Inplace` (default) to scale each mod layout item around its own center using server-provided resolution-aware positions, or `Grouped` to keep the cluster/overlap-merge behavior for tightly packed layouts such as icon-and-digit rows. Vanilla engine-placed/center-anchored HUD and scoreboard layouts keep the basic center multiplier path.
+
 ## v8.67
 
 ### HUD

@@ -36,6 +36,7 @@ None (screen dimensions are updated by scaled_ui_base's VID_CheckChanges Post ho
 
 ## Configuration CVars
 - `_sofbuddy_hud_scale` - HUD element scaling factor (default: 1.0)
+- `_sofbuddy_mods_ui_scale_mode` - Mod HUD layout scaling mode: `0` Inplace (center anchored per item, default), `1` Grouped
 - `_sofbuddy_crossh_scale` - Crosshair scaling factor (default: 1.0)
 
 ## Dependencies
@@ -53,10 +54,15 @@ Different HUD components use different scaling mechanisms:
 - **Crosshair**: PicOptions scaling via `Draw_PicOptions` hook
 
 ### Layout String Scaling
-`SCR_ExecuteLayoutString` measures layout items using their real text/image bounds (including `picn` image dimensions) and groups nearby items so adjacent tiles, backgrounds, and overlaid text share one transform.
+`SCR_ExecuteLayoutString` measures layout items using their real text/image bounds (including `picn` image dimensions). The `_sofbuddy_mods_ui_scale_mode` cvar selects how they are scaled (default `0` = Inplace):
+
+- **Inplace (`0`)** scales each layout item around its own center using its bounds and trusts the server's resolution-aware layout positions. No clustering or merging is applied.
+- **Grouped (`1`)** clusters nearby items so adjacent tiles, backgrounds, and overlaid text share one transform.
+- **Vanilla engine-placed / center-anchored layout** (`client_sb`, `spect_sb`, `team_sb`, `client_ctf_sb`, `*_team_sb` panels, and purely center-anchored layouts using only `xv`/`yv`) is exempt: it stays on the existing center-screen anchor multiplier path rather than using the mod Inplace/Grouped modes.
 
 - Layouts are pre-scanned before drawing:
-  - Nearby items are clustered together so `picn`/`string` alignment stays intact.
+  - In Inplace mode each item keeps its center and is fitted/clamped on-screen independently.
+  - In Grouped mode nearby items are clustered together so `picn`/`string` alignment stays intact.
   - Each cluster scales around its own center, keeping its position stable instead of drifting away from a screen edge.
   - If a scaled cluster would leave the screen, its scale is capped to fit and its offset is adjusted by only the minimum amount needed to keep it visible.
   - If two separately scaled clusters would overlap, they are merged and rescaled as one group so relative positions between them scale together.

@@ -7,6 +7,7 @@
 	- _sofbuddy_font_scale: Manual font scale; values above the resolution max use max (default: 1.0)
 	- _sofbuddy_console_size: Console size as fraction of screen (default: 0.5)
 	- _sofbuddy_hud_scale: Manual HUD scale; values above the resolution max use max (default: 1.0)
+	- _sofbuddy_mods_ui_scale_mode: Mod HUD layout scale mode 0=Inplace (center anchored per item), 1=Grouped (default: 0)
 	- _sofbuddy_menu_scale: Manual menu scale; values above the resolution max use max (default: 1.0)
 	- _sofbuddy_crossh_scale: Scale factor for crosshair textures (default: 1.0)
 - _sofbuddy_icons_autoscale: Scale team icons + playernames with HUD scale (default: 0)
@@ -46,6 +47,7 @@ cvar_t* _sofbuddy_menu_font_size_style = nullptr;
 #if FEATURE_SCALED_HUD
 cvar_t * _sofbuddy_hud_scale_pct = NULL;
 cvar_t * _sofbuddy_hud_scale = NULL;
+    cvar_t * _sofbuddy_mods_ui_scale_mode = NULL;
 cvar_t * _sofbuddy_crossh_scale = NULL;
 cvar_t * _sofbuddy_crossh_scale_auto = NULL;
 cvar_t * _sofbuddy_scale_cinematic_pics = NULL;
@@ -67,6 +69,7 @@ static void refresh_scaled_cvar_ptrs(void) {
 #if FEATURE_SCALED_HUD
     if (cvar_t* cv = findCvar(const_cast<char*>("_sofbuddy_hud_scale_pct"))) _sofbuddy_hud_scale_pct = cv;
     if (cvar_t* cv = findCvar(const_cast<char*>("_sofbuddy_hud_scale"))) _sofbuddy_hud_scale = cv;
+    if (cvar_t* cv = findCvar(const_cast<char*>("_sofbuddy_mods_ui_scale_mode"))) _sofbuddy_mods_ui_scale_mode = cv;
 #endif
 #if FEATURE_SCALED_MENU
     if (cvar_t* cv = findCvar(const_cast<char*>("_sofbuddy_menu_scale_pct"))) _sofbuddy_menu_scale_pct = cv;
@@ -117,6 +120,21 @@ bool scale_mode_is_smooth(void) {
 	cvar_t* mode = findCvar(const_cast<char*>("_sofbuddy_scale_mode"));
 	return scale_mode_is_smooth_cvar(mode ? mode : _sofbuddy_scale_mode);
 }
+
+#if FEATURE_SCALED_HUD
+bool hud_layout_mode_is_grouped(void) {
+	cvar_t* mode = findCvar(const_cast<char*>("_sofbuddy_mods_ui_scale_mode"));
+	if (!mode) mode = _sofbuddy_mods_ui_scale_mode;
+	if (!mode) return false;
+	const char* text = mode->string;
+	if (text && text[0]) {
+		if (text[0] == 'g' || text[0] == 'G') return true;
+		if (text[0] == 'i' || text[0] == 'I') return false;
+		return std::atof(text) >= 0.5;
+	}
+	return mode->value >= 0.5f;
+}
+#endif
 
 float scale_mode_apply(float scale) {
 	if (g_applyingScalePercent)
@@ -348,6 +366,7 @@ void create_scaled_ui_cvars(void) {
     if (RuntimeFeatures::Enabled(RuntimeFeatures::Feature::RUNTIME_FEATURE_SCALED_HUD)) {
     _sofbuddy_hud_scale_pct = detour_Cvar_Get::oCvar_Get("_sofbuddy_hud_scale_pct", "75", CVAR_SOFBUDDY_ARCHIVE, hud_scale_pct_change);
     _sofbuddy_hud_scale = detour_Cvar_Get::oCvar_Get("_sofbuddy_hud_scale", "1", CVAR_SOFBUDDY_ARCHIVE, hudscale_change);
+    _sofbuddy_mods_ui_scale_mode = detour_Cvar_Get::oCvar_Get("_sofbuddy_mods_ui_scale_mode", "0", CVAR_SOFBUDDY_ARCHIVE, nullptr);
     migrate_legacy_negative_scale(_sofbuddy_hud_scale);
     if (_sofbuddy_hud_scale) _sofbuddy_hud_scale->flags &= ~kCvarInteger;
     hudscale_change(_sofbuddy_hud_scale);

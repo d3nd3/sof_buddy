@@ -53,6 +53,7 @@ static LayoutItemPlan s_itemPlans[kMaxLayoutItems];
 static LayoutPrepItem s_prepItems[kMaxLayoutItems];
 static int s_itemPlanCount = 0;
 static bool s_useItemPlans = false;
+static bool s_layoutVanillaAnchored = false;
 static int s_liveItemIndex = 0;
 
 static float layoutScreenW(void) {
@@ -131,7 +132,67 @@ static float layoutNearestPivot(float pos, float size, float extent) {
     return mid;
 }
 
+static LayoutItemPlan layoutBuildCenterPlan(float minX, float minY, float maxX, float maxY) {
+    const float W = layoutScreenW();
+    const float H = layoutScreenH();
+    const float bw = maxX - minX;
+    const float bh = maxY - minY;
+    float eff = (hudScale > 0.0f) ? hudScale : 1.0f;
+    if (bw > 0.5f) {
+        const float fit = W / bw;
+        if (fit < eff) eff = fit;
+    }
+    if (bh > 0.5f) {
+        const float fit = H / bh;
+        if (fit < eff) eff = fit;
+    }
+    if (eff < 1.0f) eff = 1.0f;
+
+    LayoutItemPlan plan{eff, 0.0f, 0.0f};
+    if (eff <= 1.0001f) return plan;
+
+    const float cx = (minX + maxX) * 0.5f;
+    const float cy = (minY + maxY) * 0.5f;
+    float offX = cx * (1.0f - eff);
+    float offY = cy * (1.0f - eff);
+
+    // Keep the scaled item on-screen with the smallest possible shift.
+    float sl = minX * eff + offX;
+    float sr = maxX * eff + offX;
+    if (sl < 0.0f) offX -= sl;
+    sl = minX * eff + offX;
+    sr = maxX * eff + offX;
+    if (sr > W) offX -= (sr - W);
+
+    float st = minY * eff + offY;
+    float sb = maxY * eff + offY;
+    if (st < 0.0f) offY -= st;
+    st = minY * eff + offY;
+    sb = maxY * eff + offY;
+    if (sb > H) offY -= (sb - H);
+
+    plan.scale = eff;
+    plan.offX = offX;
+    plan.offY = offY;
+    return plan;
+}
+
 static void layoutSetItemBounds(float x, float y, float w, float h) {
+    const float iw = (w > 0.5f) ? w : 0.0f;
+    const float ih = (h > 0.5f) ? h : 0.0f;
+    if (!hud_layout_mode_is_grouped()) {
+        const LayoutItemPlan plan = layoutBuildCenterPlan(x, y, x + iw, y + ih);
+        if (plan.scale > 1.0001f) {
+            g_layoutItemScale = plan.scale;
+            g_layoutItemOffsetX = plan.offX;
+            g_layoutItemOffsetY = plan.offY;
+            g_layoutItemTransformActive = true;
+        } else {
+            resetLayoutItemTransform();
+        }
+        return;
+    }
+
     const float W = layoutScreenW();
     const float H = layoutScreenH();
     float eff = (hudScale > 0.0f) ? hudScale : 1.0f;
@@ -149,9 +210,6 @@ static void layoutSetItemBounds(float x, float y, float w, float h) {
         resetLayoutItemTransform();
         return;
     }
-
-    const float iw = (w > 0.5f) ? w : 0.0f;
-    const float ih = (h > 0.5f) ? h : 0.0f;
 
     auto axisFits = [eff](float pos, float size, float off, float extent) {
         const float a = pos * eff + off;
@@ -223,6 +281,13 @@ static void layoutSetItemBounds(float x, float y, float w, float h) {
 }
 
 static void layoutApplyItemPlan(int x, int y, float w, float h) {
+    if (s_layoutVanillaAnchored) {
+        // Vanilla engine-placed layout panels keep the anchor/center-screen
+        // scaling path instead of the mod Inplace/Grouped item modes.
+        ++s_liveItemIndex;
+        resetLayoutItemTransform();
+        return;
+    }
     if (s_useItemPlans && s_liveItemIndex >= 0 && s_liveItemIndex < s_itemPlanCount) {
         const LayoutItemPlan& plan = s_itemPlans[s_liveItemIndex];
         ++s_liveItemIndex;
@@ -370,6 +435,7 @@ char* scaled_hud_com_parse_post(char* result, char** data_p) {
 
 static bool layoutBuildItemPlans(const char* text) {
     s_useItemPlans = false;
+    s_layoutVanillaAnchored = false;
     s_itemPlanCount = 0;
     if (!text || !text[0] || !detour_COM_Parse::oCOM_Parse) return false;
     if (hudScale <= 1.0001f) return false;
@@ -383,6 +449,8 @@ static bool layoutBuildItemPlans(const char* text) {
     const float H = layoutScreenH();
     int px = 0;
     int py = 0;
+    bool usesEdgeAnchor = false;
+    bool usesCenterAnchor = false;
     char* p = copy;
 
     auto addItem = [](float x, float y, float w, float h) {
@@ -403,30 +471,33 @@ static bool layoutBuildItemPlans(const char* text) {
         if (strcmp(tok, "xl") == 0) {
             char* a = detour_COM_Parse::oCOM_Parse(&p);
             px = atoi(a ? a : "0");
+            usesEdgeAnchor = true;
         } else if (strcmp(tok, "xr") == 0) {
             char* a = detour_COM_Parse::oCOM_Parse(&p);
             px = static_cast<int>(W) + atoi(a ? a : "0");
+            usesEdgeAnchor = true;
         } else if (strcmp(tok, "xv") == 0) {
             char* a = detour_COM_Parse::oCOM_Parse(&p);
             px = static_cast<int>(W * 0.5f) + atoi(a ? a : "0") - 160;
+            usesCenterAnchor = true;
         } else if (strcmp(tok, "yt") == 0) {
             char* a = detour_COM_Parse::oCOM_Parse(&p);
             py = atoi(a ? a : "0");
+            usesEdgeAnchor = true;
         } else if (strcmp(tok, "yb") == 0) {
             char* a = detour_COM_Parse::oCOM_Parse(&p);
             py = static_cast<int>(H) + atoi(a ? a : "0");
+            usesEdgeAnchor = true;
         } else if (strcmp(tok, "yv") == 0) {
             char* a = detour_COM_Parse::oCOM_Parse(&p);
             py = static_cast<int>(H * 0.5f) + atoi(a ? a : "0") - 120;
+            usesCenterAnchor = true;
         } else if (layoutTokenSetsCenteredPanel(tok)) {
-            const int argc = layoutTokenArgCount(tok);
-            for (int i = 0; i < argc; ++i) {
-                char* a = detour_COM_Parse::oCOM_Parse(&p);
-                if (i == 0) px = static_cast<int>(W * 0.5f) + atoi(a ? a : "0") - 160;
-                else if (i == 1) py = static_cast<int>(H * 0.5f) + atoi(a ? a : "0") - 120;
-            }
-            if (!addItem(static_cast<float>(px), static_cast<float>(py), 160.0f, 32.0f))
-                return false;
+            // Vanilla engine-placed scoreboard panels (client_sb, spect_sb, ...)
+            // are positioned/scaled by the engine; leave them on the existing
+            // anchor/center-screen path instead of mod Inplace/Grouped modes.
+            s_layoutVanillaAnchored = true;
+            return false;
         } else if (strcmp(tok, "string") == 0 || strcmp(tok, "altstring") == 0) {
             char* textArg = detour_COM_Parse::oCOM_Parse(&p);
             const bool isAlt = strcmp(tok, "altstring") == 0;
@@ -448,8 +519,30 @@ static bool layoutBuildItemPlans(const char* text) {
         }
     }
 
+    if (!usesEdgeAnchor && usesCenterAnchor) {
+        // Purely center-anchored layouts (vanilla scoreboard/help and other
+        // engine-placed center-screen content) keep the basic center multiplier
+        // path instead of the mod Inplace/Grouped modes.
+        s_layoutVanillaAnchored = true;
+        return false;
+    }
+
     const int count = s_itemPlanCount;
     if (count <= 0) return false;
+
+    if (!hud_layout_mode_is_grouped()) {
+        // Inplace mode trusts the server's layout coordinates and scales each
+        // item around its own center without clustering.
+        for (int i = 0; i < count; ++i) {
+            const float x0 = s_prepItems[i].x;
+            const float y0 = s_prepItems[i].y;
+            const float x1 = x0 + ((s_prepItems[i].w > 0.5f) ? s_prepItems[i].w : 0.0f);
+            const float y1 = y0 + ((s_prepItems[i].h > 0.5f) ? s_prepItems[i].h : 0.0f);
+            s_itemPlans[i] = layoutBuildCenterPlan(x0, y0, x1, y1);
+        }
+        s_useItemPlans = true;
+        return true;
+    }
 
     int parent[kMaxLayoutItems];
     for (int i = 0; i < count; ++i) parent[i] = i;
@@ -608,11 +701,13 @@ void hkSCR_ExecuteLayoutString(char * text, detour_SCR_ExecuteLayoutString::tSCR
     resetLayoutAnchorState();
     resetLayoutItemTransform();
     s_liveItemIndex = 0;
+    s_layoutVanillaAnchored = false;
     s_useItemPlans = layoutBuildItemPlans(text);
     s_layoutParsing = true;
     original(text);
     s_layoutParsing = false;
     s_useItemPlans = false;
+    s_layoutVanillaAnchored = false;
     s_itemPlanCount = 0;
     resetLayoutAnchorState();
     resetLayoutItemTransform();

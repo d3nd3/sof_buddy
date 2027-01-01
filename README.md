@@ -339,6 +339,10 @@ Internal bookkeeping cvars (layout math, migration guards, runtime status read-o
 <td style="text-align:left;vertical-align:top;padding:6px 8px;border-bottom:1px solid #30363d;width:66%"><strong>Default</strong> <code>1</code>. Computed HUD scale, driven by <code>_sofbuddy_hud_scale_pct</code> (<code>0%</code> = 1×, <code>100%</code> = vertical max). F12 → UI Scale.</td>
 </tr>
 <tr>
+<td style="text-align:left;vertical-align:top;padding:6px 8px;border-bottom:1px solid #30363d;word-break:break-word;overflow-wrap:anywhere;width:34%"><code>_sofbuddy_mods_ui_scale_mode</code></td>
+<td style="text-align:left;vertical-align:top;padding:6px 8px;border-bottom:1px solid #30363d;width:66%"><strong>Default</strong> <code>0</code> (Inplace). Mod HUD layout scaling mode: <code>0</code> Inplace scales each layout item around its own center and trusts server-provided positions; <code>1</code> Grouped clusters nearby items and scales them together to preserve tight spacing and intentional overlaps. Vanilla engine-placed/center-anchored HUD and scoreboard layouts stay on the basic center multiplier scaling path. F12 → UI Scale.</td>
+</tr>
+<tr>
 <td style="text-align:left;vertical-align:top;padding:6px 8px;border-bottom:1px solid #30363d;word-break:break-word;overflow-wrap:anywhere;width:34%"><code>_sofbuddy_scale_mode</code></td>
 <td style="text-align:left;vertical-align:top;padding:6px 8px;border-bottom:1px solid #30363d;width:66%"><strong>Default</strong> <code>1</code> (Smooth). Scaling mode: <code>0</code> Integer, <code>1</code> Smooth. Integer floors font/HUD/menu/crosshair scales to whole numbers; Smooth maps the percentage sliders from 1× to the vertical max. F12 → UI Scale.</td>
 </tr>
