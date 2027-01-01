@@ -58,7 +58,8 @@ Different HUD components use different scaling mechanisms:
 - Layouts are pre-scanned before drawing:
   - Nearby items are clustered together so `picn`/`string` alignment stays intact.
   - Each cluster scales around its own center, keeping its position stable instead of drifting away from a screen edge.
-  - If a scaled cluster would leave the screen, its offset is adjusted by only the minimum amount needed to keep it visible.
+  - If a scaled cluster would leave the screen, its scale is capped to fit and its offset is adjusted by only the minimum amount needed to keep it visible.
+  - If two separately scaled clusters would overlap, they are merged and rescaled as one group so relative positions between them scale together.
 - The `COM_Parse` post hook tracks layout coordinates, `altstring` x-advance, anchors, and item order; the vertex hooks apply the per-item transform while the engine parser runs.
 - This is generic for all `svc_layout` content, including centered menus and scoreboards, without hard-coded scoreboard coordinate detection.
 

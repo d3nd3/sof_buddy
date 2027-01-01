@@ -2,6 +2,12 @@
 
 User-facing highlights. Older detail is summarized at the bottom.
 
+## v8.67
+
+### HUD
+
+- **Fixed overlapping HUD layout elements at larger HUD scales.** Nearby `svc_layout` items that would grow into each other are now merged into one scaling group, keeping health/armour numbers, icons, bars, and other adjacent text/images aligned and on-screen. Layout sizing also handles much longer layout strings and more items before falling back.
+
 ## v8.66
 
 ### HUD

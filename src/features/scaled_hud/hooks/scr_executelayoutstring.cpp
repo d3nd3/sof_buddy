@@ -37,7 +37,7 @@ enum class LayoutPendingKind : unsigned char {
 static LayoutPendingKind s_pendingKind = LayoutPendingKind::None;
 static char s_pendingAnchorToken[4] = {0, 0, 0, 0};
 
-static constexpr int kMaxLayoutItems = 160;
+static constexpr int kMaxLayoutItems = 512;
 
 struct LayoutItemPlan {
     float scale;
@@ -375,8 +375,8 @@ static bool layoutBuildItemPlans(const char* text) {
     if (hudScale <= 1.0001f) return false;
 
     const size_t n = strlen(text);
-    if (n >= 1023) return false;
-    char copy[1024];
+    if (n >= 4095) return false;
+    char copy[4096];
     memcpy(copy, text, n + 1);
 
     const float W = layoutScreenW();
@@ -485,68 +485,113 @@ static bool layoutBuildItemPlans(const char* text) {
         }
     }
 
-    bool clusterDone[kMaxLayoutItems];
-    for (int i = 0; i < count; ++i) clusterDone[i] = false;
+    float minXArr[kMaxLayoutItems];
+    float minYArr[kMaxLayoutItems];
+    float maxXArr[kMaxLayoutItems];
+    float maxYArr[kMaxLayoutItems];
+    float effArr[kMaxLayoutItems];
+    float offXArr[kMaxLayoutItems];
+    float offYArr[kMaxLayoutItems];
+    bool hasArr[kMaxLayoutItems];
 
-    for (int root = 0; root < count; ++root) {
-        if (clusterDone[root] || find(root) != root) continue;
-        float minX = 0.0f, minY = 0.0f, maxX = 0.0f, maxY = 0.0f;
-        bool first = true;
+    for (;;) {
+        for (int i = 0; i < count; ++i) hasArr[i] = false;
+
         for (int i = 0; i < count; ++i) {
-            if (find(i) != root) continue;
-            clusterDone[i] = true;
+            const int root = find(i);
             const float x0 = s_prepItems[i].x;
             const float y0 = s_prepItems[i].y;
             const float x1 = x0 + ((s_prepItems[i].w > 0.5f) ? s_prepItems[i].w : 0.0f);
             const float y1 = y0 + ((s_prepItems[i].h > 0.5f) ? s_prepItems[i].h : 0.0f);
-            if (first) {
-                minX = x0; minY = y0; maxX = x1; maxY = y1; first = false;
+            if (!hasArr[root]) {
+                hasArr[root] = true;
+                minXArr[root] = x0; minYArr[root] = y0;
+                maxXArr[root] = x1; maxYArr[root] = y1;
             } else {
-                if (x0 < minX) minX = x0;
-                if (y0 < minY) minY = y0;
-                if (x1 > maxX) maxX = x1;
-                if (y1 > maxY) maxY = y1;
+                if (x0 < minXArr[root]) minXArr[root] = x0;
+                if (y0 < minYArr[root]) minYArr[root] = y0;
+                if (x1 > maxXArr[root]) maxXArr[root] = x1;
+                if (y1 > maxYArr[root]) maxYArr[root] = y1;
             }
         }
-        const float bw = maxX - minX;
-        const float bh = maxY - minY;
-        float eff = hudScale;
-        if (bw > 0.5f) {
-            const float fit = W / bw;
-            if (fit < eff) eff = fit;
+
+        for (int r = 0; r < count; ++r) {
+            if (!hasArr[r]) continue;
+            const float minX = minXArr[r], minY = minYArr[r];
+            const float maxX = maxXArr[r], maxY = maxYArr[r];
+            const float bw = maxX - minX;
+            const float bh = maxY - minY;
+            float eff = hudScale;
+            if (bw > 0.5f) {
+                const float fit = W / bw;
+                if (fit < eff) eff = fit;
+            }
+            if (bh > 0.5f) {
+                const float fit = H / bh;
+                if (fit < eff) eff = fit;
+            }
+            if (eff < 1.0f) eff = 1.0f;
+
+            const float cx = (minX + maxX) * 0.5f;
+            const float cy = (minY + maxY) * 0.5f;
+            float offX = cx * (1.0f - eff);
+            float offY = cy * (1.0f - eff);
+
+            // Keep the scaled group on-screen with the smallest possible shift.
+            float sl = minX * eff + offX;
+            float sr = maxX * eff + offX;
+            if (sl < 0.0f) offX -= sl;
+            sl = minX * eff + offX;
+            sr = maxX * eff + offX;
+            if (sr > W) offX -= (sr - W);
+
+            float st = minY * eff + offY;
+            float sb = maxY * eff + offY;
+            if (st < 0.0f) offY -= st;
+            st = minY * eff + offY;
+            sb = maxY * eff + offY;
+            if (sb > H) offY -= (sb - H);
+
+            effArr[r] = eff;
+            offXArr[r] = offX;
+            offYArr[r] = offY;
         }
-        if (bh > 0.5f) {
-            const float fit = H / bh;
-            if (fit < eff) eff = fit;
+
+        // If two separately anchored groups would overlap after scaling,
+        // merge them so relative positions between them scale together too.
+        int mergeA = -1, mergeB = -1;
+        for (int a = 0; a < count && mergeA < 0; ++a) {
+            if (!hasArr[a]) continue;
+            const float al = minXArr[a] * effArr[a] + offXArr[a];
+            const float ar = maxXArr[a] * effArr[a] + offXArr[a];
+            const float at = minYArr[a] * effArr[a] + offYArr[a];
+            const float ab = maxYArr[a] * effArr[a] + offYArr[a];
+            for (int b = a + 1; b < count; ++b) {
+                if (!hasArr[b]) continue;
+                const float bl = minXArr[b] * effArr[b] + offXArr[b];
+                const float br = maxXArr[b] * effArr[b] + offXArr[b];
+                const float bt = minYArr[b] * effArr[b] + offYArr[b];
+                const float bb = maxYArr[b] * effArr[b] + offYArr[b];
+                const float overlapX = ((ar < br) ? ar : br) - ((al > bl) ? al : bl);
+                const float overlapY = ((ab < bb) ? ab : bb) - ((at > bt) ? at : bt);
+                if (overlapX > 0.5f && overlapY > 0.5f) {
+                    mergeA = a;
+                    mergeB = b;
+                    break;
+                }
+            }
         }
-        if (eff < 1.0f) eff = 1.0f;
 
-        const float cx = (minX + maxX) * 0.5f;
-        const float cy = (minY + maxY) * 0.5f;
-        float offX = cx * (1.0f - eff);
-        float offY = cy * (1.0f - eff);
-
-        // Keep the scaled group on-screen with the smallest possible shift.
-        float sl = minX * eff + offX;
-        float sr = maxX * eff + offX;
-        if (sl < 0.0f) offX -= sl;
-        sl = minX * eff + offX;
-        sr = maxX * eff + offX;
-        if (sr > W) offX -= (sr - W);
-
-        float st = minY * eff + offY;
-        float sb = maxY * eff + offY;
-        if (st < 0.0f) offY -= st;
-        st = minY * eff + offY;
-        sb = maxY * eff + offY;
-        if (sb > H) offY -= (sb - H);
-
-        for (int i = 0; i < count; ++i) {
-            if (find(i) != root) continue;
-            s_itemPlans[i].scale = eff;
-            s_itemPlans[i].offX = offX;
-            s_itemPlans[i].offY = offY;
+        if (mergeA < 0) {
+            for (int i = 0; i < count; ++i) {
+                const int root = find(i);
+                s_itemPlans[i].scale = effArr[root];
+                s_itemPlans[i].offX = offXArr[root];
+                s_itemPlans[i].offY = offYArr[root];
+            }
+            break;
         }
+        unite(mergeA, mergeB);
     }
 
     s_useItemPlans = true;
